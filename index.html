@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaTrace - Water Pipeline Leak Detective</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- LEFT PANEL: Controls and Sensor Readings -->
+    <div id="left-panel">
+      <div class="panel-header">
+        <div class="app-title">
+          <svg class="water-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.32 0z"/>
+          </svg>
+          AquaTrace
+        </div>
+        <div class="app-subtitle">SDG 6 · Water Pipeline Leak Detective</div>
+      </div>
+
+      <!-- Sensor Readings Section -->
+      <div class="panel-section">
+        <div class="section-title">Sensor Readings</div>
+        <div id="sensor-readings"></div>
+      </div>
+
+      <!-- Control Buttons -->
+      <div class="panel-section button-group">
+        <button id="btn-detect" class="btn-primary">Run Leak Detection</button>
+        <button id="btn-reset" class="btn-secondary">Reset Network</button>
+      </div>
+
+      <!-- Scenario Selection -->
+      <div class="panel-section">
+        <div class="section-title">Demo Scenarios</div>
+        <div id="scenario-buttons" class="button-group"></div>
+      </div>
+
+      <!-- Status Message -->
+      <div class="panel-section">
+        <div id="status-message" class="status-message">Ready to detect leaks</div>
+      </div>
+
+      <!-- Detection Report Section -->
+      <div class="panel-section">
+        <div class="section-title">Detection Report</div>
+        <div id="detection-report"></div>
+      </div>
+    </div>
+
+    <!-- CENTRE PANEL: Network Visualization -->
+    <div id="centre-panel">
+      <div id="network-graph"></div>
+    </div>
+
+    <!-- RIGHT PANEL: Information -->
+    <div id="right-panel">
+      <!-- Leak Injection -->
+      <div class="panel-section">
+        <div class="section-title">Inject Leak</div>
+        <select id="pipe-select" class="btn-secondary">
+          <option value="">Select a pipe...</option>
+        </select>
+      </div>
+
+      <!-- How It Works -->
+      <div class="panel-section">
+        <div class="section-title">How It Works</div>
+        <div class="info-content">
+          <ul class="info-list">
+            <li><strong>Initial State:</strong> Sensors report pressure at all junctions and taps</li>
+            <li><strong>Reverse BFS:</strong> Algorithm searches backward from affected nodes</li>
+            <li><strong>Boundary Detection:</strong> Finds where healthy pipes connect to sick ones</li>
+            <li><strong>Evidence Scoring:</strong> Multiple paths increase confidence in the leak location</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- AI Concepts -->
+      <div class="panel-section">
+        <div class="section-title">AI Concepts Used</div>
+        <div class="concept-tags">
+          <span class="concept-tag concept-1">State Space (U1)</span>
+          <span class="concept-tag concept-1">Backward Search (U1)</span>
+          <span class="concept-tag concept-2">BFS (U2)</span>
+          <span class="concept-tag concept-1">Problem Formulation (U1)</span>
+        </div>
+      </div>
+
+      <!-- SDG 6 Impact -->
+      <div class="panel-section">
+        <div class="sdg-stat">
+          <div class="sdg-stat-title">SDG 6 Impact</div>
+          Chennai loses 600 million liters of treated water annually to pipeline leaks. Efficient detection saves resources and lives.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts: Load in order -->
+  <script src="network.js"></script>
+  <script src="graph_builder.js"></script>
+  <script src="reverse_bfs.js"></script>
+  <script src="suspect_ranker.js"></script>
+  <script src="ui.js"></script>
+
+  <script>
+    // UNIT 1: Initial state — complete sensor snapshot of all nodes
+    console.log('AquaTrace initialized with network topology:');
+    console.log('Nodes:', Object.keys(networkData.nodes).length);
+    console.log('Pipes:', networkData.edges.length);
+    console.log('Sensor statuses:', defaultSensorStatus);
+    
+    // UNIT 1: Goal state — identify the leaking pipe segment
+    console.log('Goal: Identify which pipe is leaking based on pressure sensors');
+  </script>
+</body>
+</html>
